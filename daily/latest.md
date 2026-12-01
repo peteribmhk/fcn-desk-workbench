@@ -1,6 +1,6 @@
 # FCN Daily Screen
 
-**Generated:** 2026-11-30 11:23 HKT  |  **US close used:** 2026-11-25  |  **Data status:** GREEN
+**Generated:** 2026-12-01 18:49 HKT  |  **US close used:** 2026-11-30  |  **Data status:** GREEN
 
 > Indicative only. Not a firm quote. Not investment advice. Final coupon and terms must be confirmed by issuer RFQ and firm-approved systems.
 > Public/delayed data, used only to decide what to RFQ. Issuer RFQ levels override everything below.
@@ -13,35 +13,35 @@ Structure assumed for the ballpark: USD worst-of FCN, 6M, KO 100% monthly from m
 
 | # | Basket | Themes | Vol % (legs) | Avg corr | 6M KI59 ballpark | P(loss) | Profile | Requote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | BABA / GOOGL | China ADR + Mega-cap | 50 / 40 | 0.38 | 14-20% | 9% | Balanced | fresh |
-| 2 | BABA / NVO | China ADR + Biotech/Health | 50 / 37 | 0.04 | 13-19% | 9% | Balanced | fresh |
-| 3 | AMD / VKTX | Semis/AI HW + Biotech/Health | 74 / 72 | 0.18 | 48-54% | 30% | Higher coupon | fresh |
-| 4 | AMD / RIVN | Semis/AI HW + EV/Auto | 74 / 70 | 0.27 | 46-52% | 28% | Higher coupon | repeat, same rationale |
-| 5 | ASTS / MRNA | Space/Defense + Biotech/Health | 109 / 88 | 0.14 | 75-80% | 43% | Aggressive | fresh |
+| 1 | VST / BABA | Nuclear/Power + China ADR | 49 / 47 | 0.02 | 17-23% | 12% | Balanced | fresh |
+| 2 | VST / UAL | Nuclear/Power + Cyclical/Consumer | 49 / 47 | 0.20 | 17-23% | 12% | Balanced | fresh |
+| 3 | VKTX / VRT | Biotech/Health + AI Cloud/DC | 71 / 68 | 0.20 | 44-50% | 27% | Higher coupon | fresh |
+| 4 | VKTX / AMD | Biotech/Health + Semis/AI HW | 71 / 64 | 0.18 | 42-48% | 26% | Higher coupon | repeat, changed inputs |
+| 5 | ASTS / NTLA | Space/Defense + Biotech/Health | 106 / 88 | 0.40 | 70-75% | 38% | Aggressive | fresh |
 
 ## Three-stock picks
 
 | # | Basket | Themes | Vol % (legs) | Avg corr | 6M KI59 ballpark | P(loss) | Profile | Requote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | BABA / GOOGL / NVO | China ADR + Mega-cap + Biotech/Health | 50 / 40 / 37 | 0.14 | 16-22% | 12% | Balanced | fresh |
-| 2 | AMD / VKTX / RIVN | Semis/AI HW + Biotech/Health + EV/Auto | 74 / 72 / 70 | 0.25 | 57-63% | 40% | Higher coupon | fresh |
-| 3 | LUNR / CRWV / MRNA | Space/Defense + AI Cloud/DC + Biotech/Health | 106 / 104 / 88 | 0.28 | 85-90% | 53% | Aggressive | fresh |
+| 1 | NVDA / VST / BABA | Semis/AI HW + Nuclear/Power + China ADR | 49 / 49 / 47 | 0.25 | 23-29% | 17% | Balanced | fresh |
+| 2 | VKTX / VRT / AMD | Biotech/Health + AI Cloud/DC + Semis/AI HW | 71 / 68 / 64 | 0.35 | 50-55% | 34% | Higher coupon | fresh |
+| 3 | ASTS / NBIS / NTLA | Space/Defense + AI Cloud/DC + Biotech/Health | 106 / 102 / 88 | 0.47 | 81-85% | 47% | Aggressive | fresh |
 
 ## Familiar-name anchor (for conservative clients)
 
 | # | Basket | Themes | Vol % (legs) | Avg corr | 6M KI59 ballpark | P(loss) | Profile | Requote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | NVDA / PDD | Semis/AI HW + China ADR | 53 / 40 | 0.07 | 17-23% | 12% | Higher coupon | repeat, same rationale |
+| 1 | NVDA / BABA | Semis/AI HW + China ADR | 49 / 47 | 0.26 | 17-23% | 12% | Balanced | fresh |
 
 Deep listed liquidity, lower vol, easy to explain. Expect a lower coupon.
 
 ## Why these names
 
-- **BABA / GOOGL**: BABA: sweet spot (-20% to -50%), -35% vs 6M high, vol 50% (6M straddle); GOOGL: sweet spot (-20% to -50%), -28% vs 6M high, vol 40% (6M straddle)
-- **BABA / NVO**: BABA: sweet spot (-20% to -50%), -35% vs 6M high, vol 50% (6M straddle); NVO: sweet spot (-20% to -50%), -21% vs 6M high, vol 37% (6M straddle)
-- **AMD / VKTX**: AMD: sweet spot (-20% to -50%), -37% vs 6M high, vol 74% (6M straddle); VKTX: sweet spot (-20% to -50%), -26% vs 6M high, vol 72% (6M straddle)
-- **BABA / GOOGL / NVO**: BABA: sweet spot (-20% to -50%), -35% vs 6M high, vol 50% (6M straddle); GOOGL: sweet spot (-20% to -50%), -28% vs 6M high, vol 40% (6M straddle); NVO: sweet spot (-20% to -50%), -21% vs 6M high, vol 37% (6M straddle)
-- **AMD / VKTX / RIVN**: AMD: sweet spot (-20% to -50%), -37% vs 6M high, vol 74% (6M straddle); VKTX: sweet spot (-20% to -50%), -26% vs 6M high, vol 72% (6M straddle); RIVN: sweet spot (-20% to -50%), -42% vs 6M high, vol 70% (6M straddle)
+- **VST / BABA**: VST: sweet spot (-20% to -50%), -25% vs 6M high, vol 49% (6M straddle), valuation supported (fwd EV/EBITDA <p10 of 10Y, target +72%)*; BABA: sweet spot (-20% to -50%), -33% vs 6M high, vol 47% (6M straddle)
+- **VST / UAL**: VST: sweet spot (-20% to -50%), -25% vs 6M high, vol 49% (6M straddle), valuation supported (fwd EV/EBITDA <p10 of 10Y, target +72%)*; UAL: sweet spot (-20% to -50%), -22% vs 6M high, vol 47% (6M straddle), next earnings 2027-01-19
+- **VKTX / VRT**: VKTX: sweet spot (-20% to -50%), -23% vs 6M high, vol 71% (6M straddle); VRT: sweet spot (-20% to -50%), -48% vs 6M high, vol 68% (6M straddle)
+- **NVDA / VST / BABA**: NVDA: sweet spot (-20% to -50%), -36% vs 6M high, vol 49% (6M straddle), valuation supported (fwd P/E <p10 of 10Y, target +79%)*; VST: sweet spot (-20% to -50%), -25% vs 6M high, vol 49% (6M straddle), valuation supported (fwd EV/EBITDA <p10 of 10Y, target +72%)*; BABA: sweet spot (-20% to -50%), -33% vs 6M high, vol 47% (6M straddle)
+- **VKTX / VRT / AMD**: VKTX: sweet spot (-20% to -50%), -23% vs 6M high, vol 71% (6M straddle); VRT: sweet spot (-20% to -50%), -48% vs 6M high, vol 68% (6M straddle); AMD: sweet spot (-20% to -50%), -34% vs 6M high, vol 64% (6M straddle)
 
 ## Valuation cross-check (legs in today's picks)
 
@@ -49,28 +49,26 @@ Would you be happy to own the worst leg at the strike? Cheap against its own 10-
 
 | Ticker | vs 6M high | Valuation read | Caveat |
 | --- | --- | --- | --- |
-| LUNR | -79% | **no data: thesis check before RFQ** |  |
-| ASTS | -78% | **no data: thesis check before RFQ** |  |
-| CRWV | -66% | **no data: thesis check before RFQ** |  |
-| RIVN | -42% | no data |  |
-| NVDA | -38% | supported (fwd P/E <p10 of 10Y, target +79%)* | Multiple far below own history: check the consensus EPS before relying on it |
-| AMD | -37% | no data |  |
-| BABA | -35% | no data |  |
-| GOOGL | -28% | no data |  |
-| VKTX | -26% | no data |  |
-| NVO | -21% | no data |  |
-| MRNA | -18% | no data |  |
-| PDD | -6% | no data |  |
+| ASTS | -76% | **no data: thesis check before RFQ** |  |
+| NBIS | -67% | **no data: thesis check before RFQ** |  |
+| VRT | -48% | no data |  |
+| NTLA | -41% | no data |  |
+| NVDA | -36% | supported (fwd P/E <p10 of 10Y, target +79%)* | Multiple far below own history: check the consensus EPS before relying on it |
+| AMD | -34% | no data |  |
+| BABA | -33% | no data |  |
+| VST | -25% | supported (fwd EV/EBITDA <p10 of 10Y, target +72%)* | Revenue growth basis unclear (TTM vs NTM) |
+| VKTX | -23% | no data |  |
+| UAL | -22% | no data |  |
 
-## KI ladder: BABA / GOOGL (top pair)
+## KI ladder: VST / BABA (top pair)
 
 | KI | Ballpark coupon p.a. | P(loss at maturity) | Pickup per KI pt | Read |
 | --- | --- | --- | --- | --- |
-| 50% | 5.8-10.5% | 3.5% | - | base protection |
-| 55% | 10.0-15.2% | 6.3% | 0.89% p.a. | strong pickup |
-| 59% | 14.1-19.8% | 9.4% | 1.09% p.a. | strong pickup |
-| 65% | 21.3-27.0% | 15.5% | 1.21% p.a. | strong pickup |
-| 70% | 26.6-32.4% | 20.7% | 1.07% p.a. | strong pickup |
+| 50% | 7.4-12.2% | 4.6% | - | base protection |
+| 55% | 12.5-18.0% | 8.4% | 1.09% p.a. | strong pickup |
+| 59% | 17.4-23.3% | 12.3% | 1.27% p.a. | strong pickup |
+| 65% | 25.1-31.3% | 19.5% | 1.31% p.a. | strong pickup |
+| 70% | 31.3-37.0% | 26.1% | 1.19% p.a. | strong pickup |
 
 Pickup per KI point thresholds: below 0.25% p.a. keep the lower KI; 0.25-0.60% balanced; above 0.60% the higher KI may be worth it. Model pickup is smooth by construction; the real decision uses the issuer's KI ladder.
 
@@ -78,84 +76,84 @@ Pickup per KI point thresholds: below 0.25% p.a. keep the lower KI; 0.25-0.60% b
 
 | Ticker | 1D | vs 6M high | Vol | Why held back |
 | --- | --- | --- | --- | --- |
-| NBIS | -2.7% | -70% | 114% | thesis check: >50% off high without valuation support; vol too high for a core leg |
-| APLD | +0.6% | -74% | 113% | thesis check: >50% off high without valuation support; vol too high for a core leg |
-| SNDK | -5.6% | -75% | 105% | thesis check: >50% off high without valuation support; falling knife: wait 2 stable sessions |
-| SMR | -1.5% | -77% | 102% | thesis check: >50% off high without valuation support; falling knife: wait 2 stable sessions |
-| CRDO | +0.3% | -65% | 101% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-01; thin listed options |
-| COHR | -0.0% | -54% | 98% | thesis check: >50% off high without valuation support; thin listed options |
-| RGTI | +3.4% | -71% | 98% | thesis check: >50% off high without valuation support; thin listed options |
-| ALAB | -0.5% | -61% | 97% | thesis check: >50% off high without valuation support; thin listed options |
-| LEU | -1.0% | -58% | 93% | thesis check: >50% off high without valuation support; thin listed options |
-| LITE | -2.2% | -58% | 88% | thesis check: >50% off high without valuation support; thin listed options |
-| QUBT | +5.0% | -63% | 85% | thesis check: >50% off high without valuation support; falling knife: wait 2 stable sessions |
-| STX | -2.1% | -57% | 84% | thesis check: >50% off high without valuation support; thin listed options |
-| AVAV | +2.2% | -56% | 81% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-08; thin listed options |
-| MRVL | -0.5% | -59% | 78% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-01 |
-| DELL | +0.6% | -50% | 78% | thin listed options |
-| KTOS | +2.6% | -55% | 76% | thesis check: >50% off high without valuation support; thin listed options |
-| NET | -1.4% | -22% | 73% | thin listed options |
-| NIO | +4.3% | -55% | 72% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-01 |
-| VRT | -0.3% | -52% | 72% | thesis check: >50% off high without valuation support; thin listed options |
-| APP | -0.6% | -38% | 71% | thin listed options |
-| ORCL | -5.1% | -58% | 70% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-14 |
-| DDOG | -4.3% | -46% | 69% | thin listed options |
-| AFRM | +1.8% | -29% | 64% | thin listed options |
-| CRSP | -3.5% | -31% | 63% | thin listed options |
-| SNOW | -1.2% | -27% | 63% | event hold: earnings 2026-12-02; thin listed options |
-| ZS | -0.3% | -11% | 61% | thin listed options |
-| GEV | -0.8% | -39% | 58% | thin listed options |
-| TLN | +1.1% | -20% | 58% | thin listed options |
-| AVGO | -0.1% | -38% | 55% | event hold: earnings 2026-12-09 |
-| MELI | +1.2% | -27% | 46% | thin listed options |
-| DXCM | +0.2% | -8% | 44% | thin listed options |
-| TCOM | +0.4% | -16% | 40% | event hold: earnings 2026-12-01 |
-| ISRG | -1.7% | -11% | 39% | thin listed options |
-| LLY | -1.1% | -4% | 38% | thin listed options |
-| ZBH | +1.0% | -0% | 33% | thin listed options |
+| APLD | +6.9% | -71% | 103% | thesis check: >50% off high without valuation support; thin listed options |
+| LEU | +3.4% | -56% | 84% | thesis check: >50% off high without valuation support; thin listed options |
+| MRNA | +6.6% | -9% | 84% | thin listed options |
+| COHR | +8.4% | -43% | 83% | thin listed options |
+| STX | +10.6% | -48% | 74% | thin listed options |
+| AVAV | +4.7% | -51% | 73% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-08; thin listed options |
+| KTOS | +1.0% | -52% | 70% | thesis check: >50% off high without valuation support; thin listed options |
+| DELL | +3.6% | -44% | 70% | thin listed options |
+| NET | +11.8% | -8% | 69% | thin listed options |
+| APP | +2.4% | -32% | 67% | thin listed options |
+| DDOG | +3.1% | -42% | 64% | thin listed options |
+| ORCL | +3.1% | -55% | 63% | thesis check: >50% off high without valuation support; event hold: earnings 2026-12-14 |
+| AFRM | +1.9% | -27% | 60% | thin listed options |
+| ZS | +8.8% | 0% | 60% | thin listed options |
+| CRSP | +2.4% | -30% | 59% | thin listed options |
+| SNOW | +5.4% | -21% | 59% | event hold: earnings 2026-12-02; thin listed options |
+| TLN | +3.5% | -15% | 54% | thin listed options |
+| GEV | +5.6% | -34% | 53% | thin listed options |
+| AVGO | +3.8% | -33% | 50% | event hold: earnings 2026-12-09 |
+| DXCM | -3.1% | -11% | 44% | thin listed options |
+| MELI | +0.6% | -23% | 42% | thin listed options |
+| ISRG | -0.3% | -11% | 37% | thin listed options |
+| LLY | +0.1% | -3% | 37% | thin listed options |
+| ZBH | -1.6% | -2% | 34% | thin listed options |
 
 ## Full screen (eligible names, by score)
 
 | Ticker | Theme | Last | 1D | vs 6M high | Vol used | Vol src | RV20 | ATM OI | Next earnings | Valuation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ASTS | Space/Defense | 26.02 | +10.3% | -78% | 109% | 6M straddle | 136% | 19,804 | n/a | n/a |
-| LUNR | Space/Defense | 9.14 | +2.4% | -79% | 106% | 6M straddle | 144% | 2,312 | n/a | n/a |
-| CRWV | AI Cloud/DC | 42.57 | -0.1% | -66% | 104% | 6M straddle | 157% | 11,911 | n/a | n/a |
-| QBTS | Quantum | 7.00 | +3.9% | -77% | 104% | 6M straddle | 125% | 1,996 | n/a | n/a |
-| NTLA | Biotech/Health | 10.31 | -2.0% | -42% | 86% | 6M straddle | 79% | 6,039 | n/a | n/a |
-| BE | Nuclear/Power | 152.89 | -2.3% | -56% | 97% | 6M straddle | 140% | 1,838 | n/a | supported* |
-| OKLO | Nuclear/Power | 19.47 | +1.4% | -73% | 95% | 6M straddle | 121% | 4,589 | n/a | n/a |
-| MRNA | Biotech/Health | 220.84 | -2.9% | -18% | 88% | 6M straddle | 88% | 2,235 | n/a | n/a |
-| IONQ | Quantum | 23.54 | +5.1% | -67% | 92% | 6M straddle | 130% | 5,919 | n/a | supported* |
-| SMCI | Semis/AI HW | 23.31 | +3.1% | -54% | 90% | 6M straddle | 103% | 3,672 | n/a | n/a |
-| HIMS | Biotech/Health | 14.65 | -0.6% | -62% | 89% | 6M straddle | 108% | 5,715 | n/a | n/a |
-| RKLB | Space/Defense | 47.02 | +2.3% | -67% | 86% | 6M straddle | 118% | 3,707 | n/a | n/a |
-| AMD | Semis/AI HW | 406.03 | -1.8% | -37% | 74% | 6M straddle | 136% | 2,552 | n/a | n/a |
-| VKTX | Biotech/Health | 31.38 | +6.4% | -26% | 72% | 6M straddle | 86% | 1,693 | n/a | n/a |
-| ENPH | Solar/Clean | 20.86 | +2.4% | -71% | 82% | 6M straddle | 87% | 1,666 | n/a | n/a |
-| RIVN | EV/Auto | 11.71 | +3.2% | -42% | 70% | 6M straddle | 75% | 7,426 | n/a | n/a |
-| WDC | Semis/AI HW | 272.45 | -0.5% | -63% | 80% | 6M straddle | 120% | 1,736 | n/a | n/a |
-| ARM | Semis/AI HW | 161.51 | -0.0% | -63% | 79% | 6M straddle | 124% | 3,199 | n/a | n/a |
-| MU | Semis/AI HW | 601.25 | -4.5% | -50% | 74% | 6M straddle | 134% | 4,377 | 2026-12-17 | n/a |
-| TDOC | Biotech/Health | 7.62 | +1.3% | -22% | 63% | 6M straddle | 104% | 31,223 | n/a | n/a |
-| ANET | Semis/AI HW | 163.99 | -2.7% | -24% | 63% | 6M straddle | 98% | 2,117 | n/a | n/a |
-| DKNG | Cyclical/Consumer | 17.65 | +9.6% | -41% | 63% | 6M straddle | 104% | 5,499 | n/a | n/a |
-| GLW | Semis/AI HW | 100.24 | -1.6% | -61% | 72% | 6M straddle | 104% | 3,512 | n/a | n/a |
-| PLTR | Software | 163.59 | +1.5% | -22% | 62% | 6M straddle | 72% | 4,288 | n/a | n/a |
-| SOFI | Fintech | 13.07 | +1.6% | -32% | 61% | 6M straddle | 58% | 24,561 | n/a | n/a |
-| XPEV | China ADR | 8.99 | -0.3% | -50% | 60% | 6M straddle | 77% | 9,724 | n/a | n/a |
-| AMAT | Semis/AI HW | 311.18 | -3.9% | -57% | 66% | 6M straddle | 108% | 1,861 | n/a | n/a |
-| NVDA | Semis/AI HW | 149.30 | -3.9% | -38% | 53% | 6M straddle | 127% | 77,825 | n/a | supported* |
-| VST | Nuclear/Power | 121.32 | +0.5% | -28% | 52% | 6M straddle | 86% | 1,794 | n/a | supported* |
-| FSLR | Solar/Clean | 147.88 | -0.1% | -54% | 59% | 6M straddle | 65% | 4,040 | n/a | n/a |
-| UAL | Cyclical/Consumer | 104.52 | -3.0% | -23% | 51% | 6M straddle | 64% | 1,087 | 2027-01-19 | n/a |
-| BABA | China ADR | 86.26 | +1.6% | -35% | 50% | 6M straddle | 52% | 6,565 | n/a | n/a |
-| TSLA | EV/Auto | 380.14 | -1.2% | -13% | 52% | 6M straddle | 73% | 4,236 | n/a | n/a |
-| BIDU | China ADR | 63.49 | -0.0% | -54% | 50% | 6M straddle | 49% | 1,507 | n/a | n/a |
-| GOOGL | Mega-cap | 273.10 | -2.1% | -28% | 40% | 6M straddle | 61% | 3,319 | n/a | n/a |
-| JD | China ADR | 26.38 | +2.5% | -21% | 39% | 6M straddle | 44% | 5,423 | n/a | n/a |
-| NVO | Biotech/Health | 40.97 | +1.6% | -21% | 37% | 6M straddle | 40% | 28,195 | n/a | n/a |
-| PDD | China ADR | 87.42 | +0.2% | -6% | 40% | 6M straddle | 49% | 13,578 | n/a | n/a |
+| ASTS | Space/Defense | 28.59 | +6.5% | -76% | 106% | 6M straddle | 139% | 8,723 | n/a | n/a |
+| BE | Nuclear/Power | 192.42 | +18.0% | -44% | 89% | 6M straddle | 154% | 2,906 | n/a | supported* |
+| NBIS | AI Cloud/DC | 95.33 | +6.6% | -67% | 102% | 6M straddle | 169% | 3,987 | n/a | n/a |
+| NTLA | Biotech/Health | 10.50 | +1.7% | -41% | 88% | 6M straddle | 78% | 1,306 | n/a | n/a |
+| RGTI | Quantum | 8.91 | +4.5% | -67% | 98% | 6M straddle | 134% | 1,693 | n/a | n/a |
+| SMR | Nuclear/Power | 3.72 | +6.9% | -73% | 98% | 6M straddle | 117% | 4,708 | n/a | n/a |
+| CRWV | AI Cloud/DC | 47.96 | +8.6% | -60% | 96% | 6M straddle | 158% | 22,189 | n/a | n/a |
+| LUNR | Space/Defense | 10.96 | +9.6% | -72% | 95% | 6M straddle | 149% | 1,507 | n/a | n/a |
+| QBTS | Quantum | 8.12 | +7.1% | -73% | 93% | 6M straddle | 132% | 2,283 | n/a | n/a |
+| CRDO | Semis/AI HW | 120.43 | +4.2% | -60% | 91% | 6M straddle | 158% | 1,130 | n/a | n/a |
+| IONQ | Quantum | 26.26 | +5.2% | -63% | 88% | 6M straddle | 133% | 8,735 | n/a | supported* |
+| SNDK | Semis/AI HW | 89.83 | +5.2% | -69% | 88% | 6M straddle | 157% | 3,187 | n/a | n/a |
+| OKLO | Nuclear/Power | 21.64 | +3.8% | -71% | 87% | 6M straddle | 125% | 4,031 | n/a | n/a |
+| ALAB | Semis/AI HW | 219.25 | +6.0% | -55% | 87% | 6M straddle | 163% | 2,039 | n/a | n/a |
+| SMCI | Semis/AI HW | 23.78 | +0.1% | -53% | 87% | 6M straddle | 103% | 3,874 | n/a | n/a |
+| HIMS | Biotech/Health | 15.42 | +2.8% | -60% | 82% | 6M straddle | 110% | 5,935 | n/a | n/a |
+| VKTX | Biotech/Health | 32.59 | +3.8% | -23% | 71% | 6M straddle | 85% | 1,690 | n/a | n/a |
+| RKLB | Space/Defense | 54.27 | +6.7% | -56% | 80% | 6M straddle | 121% | 4,400 | n/a | n/a |
+| VRT | AI Cloud/DC | 187.74 | +5.1% | -48% | 68% | 6M straddle | 115% | 1,571 | n/a | n/a |
+| ENPH | Solar/Clean | 21.89 | +0.9% | -70% | 78% | 6M straddle | 88% | 7,993 | n/a | n/a |
+| LITE | Semis/AI HW | 550.74 | +7.0% | -51% | 78% | 6M straddle | 160% | 2,131 | n/a | n/a |
+| AMD | Semis/AI HW | 427.78 | +0.8% | -34% | 64% | 6M straddle | 133% | 1,563 | n/a | n/a |
+| MU | Semis/AI HW | 690.46 | +6.7% | -43% | 64% | 6M straddle | 140% | 1,243 | 2026-12-17 | n/a |
+| QUBT | Quantum | 5.07 | +5.0% | -59% | 73% | 6M straddle | 106% | 1,184 | n/a | n/a |
+| WDC | Semis/AI HW | 321.63 | +10.1% | -57% | 72% | 6M straddle | 128% | 1,272 | n/a | n/a |
+| RIVN | EV/Auto | 12.24 | +0.5% | -39% | 62% | 6M straddle | 73% | 7,465 | n/a | n/a |
+| DKNG | Cyclical/Consumer | 17.83 | +0.0% | -41% | 61% | 6M straddle | 104% | 5,503 | n/a | n/a |
+| ARM | Semis/AI HW | 171.32 | -0.1% | -61% | 70% | 6M straddle | 123% | 4,528 | n/a | n/a |
+| MRVL | Semis/AI HW | 144.93 | +3.1% | -54% | 68% | 6M straddle | 137% | 2,751 | n/a | n/a |
+| NIO | China ADR | 2.89 | +1.4% | -52% | 67% | 6M straddle | 67% | 24,048 | n/a | n/a |
+| SOFI | Fintech | 13.48 | +0.8% | -30% | 58% | 6M straddle | 56% | 24,716 | n/a | n/a |
+| TDOC | Biotech/Health | 8.00 | +0.0% | -18% | 62% | 6M straddle | 59% | 4,067 | n/a | n/a |
+| GLW | Semis/AI HW | 108.60 | +3.3% | -58% | 65% | 6M straddle | 106% | 3,414 | n/a | n/a |
+| ANET | Semis/AI HW | 182.13 | +4.2% | -16% | 57% | 6M straddle | 97% | 2,374 | n/a | n/a |
+| AMAT | Semis/AI HW | 331.63 | +3.0% | -54% | 60% | 6M straddle | 107% | 2,443 | n/a | n/a |
+| PLTR | Software | 168.39 | -2.2% | -19% | 56% | 6M straddle | 72% | 8,232 | n/a | n/a |
+| FSLR | Solar/Clean | 147.97 | -1.2% | -54% | 59% | 6M straddle | 65% | 3,206 | n/a | n/a |
+| XPEV | China ADR | 8.89 | -4.2% | -50% | 59% | 6M straddle | 79% | 2,537 | n/a | n/a |
+| NVDA | Semis/AI HW | 152.55 | +1.4% | -36% | 49% | 6M straddle | 128% | 29,643 | n/a | supported* |
+| VST | Nuclear/Power | 126.87 | +3.4% | -25% | 49% | 6M straddle | 88% | 1,103 | n/a | supported* |
+| UAL | Cyclical/Consumer | 106.79 | -1.2% | -22% | 47% | 6M straddle | 65% | 1,089 | 2027-01-19 | n/a |
+| BABA | China ADR | 88.03 | -1.8% | -33% | 47% | 6M straddle | 55% | 13,215 | n/a | n/a |
+| BIDU | China ADR | 64.54 | +1.7% | -53% | 49% | 6M straddle | 50% | 1,567 | n/a | n/a |
+| JD | China ADR | 26.60 | -2.7% | -21% | 39% | 6M straddle | 47% | 4,688 | n/a | n/a |
+| TSLA | EV/Auto | 413.73 | +3.4% | -3% | 47% | 6M straddle | 76% | 1,993 | n/a | n/a |
+| GOOGL | Mega-cap | 295.16 | +7.3% | -22% | 38% | 6M straddle | 46% | 3,989 | n/a | n/a |
+| NVO | Biotech/Health | 41.14 | +0.2% | -20% | 36% | 6M straddle | 38% | 28,218 | n/a | n/a |
+| TCOM | China ADR | 41.24 | +1.4% | -15% | 39% | 6M straddle | 30% | 3,962 | n/a | n/a |
+| PDD | China ADR | 88.16 | -0.3% | -5% | 37% | 6M straddle | 49% | 20,972 | n/a | n/a |
 
 ## Before you send an RFQ
 
