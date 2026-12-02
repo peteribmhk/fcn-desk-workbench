@@ -4,6 +4,7 @@
 
 | Run (HKT) | Report |
 | --- | --- |
+| 2026-12-03-0125-HKT | [open](archive/2026-12-03-0125-HKT.md) |
 | 2026-12-01-1849-HKT | [open](archive/2026-12-01-1849-HKT.md) |
 | 2026-11-30-1123-HKT | [open](archive/2026-11-30-1123-HKT.md) |
 | 2026-11-27-1212-HKT | [open](archive/2026-11-27-1212-HKT.md) |
