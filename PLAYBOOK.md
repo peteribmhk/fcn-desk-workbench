@@ -86,6 +86,10 @@ Annualized RO accretion ≈ ((100 - RO) / RO) × (12 / tenor_months)
 Gross carry ≈ coupon p.a. + annualized RO accretion
 ```
 
+**RO below 100 has two readings; confirm which before quoting a client.** Either the client buys at RO (the discount is extra carry, roughly +6% p.a. for RO 97 on a 6M note held to maturity, more if it knocks out early), or the distributor buys at RO and sells at 100 (the discount is the fee; the client gets the coupon only). The issuer prices the same way in both cases: it receives RO, so `scripts/fcn_model.py --ro 97` is the matching ballpark.
+
+**Ladder sanity.** Within one basket the coupon must rise with the strike or KI. If a higher coupon comes with an equal or lower strike, treat it as a typo or a stale line and ask the issuer to confirm before it reaches a client.
+
 **Why issuer levels differ from a public screen** (ask which input is driving it): reference timing and live bid/ask, the issuer's vol surface and skew, dividends/forwards, correlation assumptions, autocall path modeling, borrow, funding curve and credit, inventory and appetite for those names, term-sheet details, margin.
 
 ## 7. Repeated ideas (requote taxonomy)
@@ -106,7 +110,7 @@ Use `templates/requote-checklist.md` when the answer is not obvious.
 
 ## 8. Calibrating against real quotes
 
-When a pricing-system or issuer number is available, compare it with the ballpark using `templates/quote-calibration.md`: record the gap and its likely driver (vol, skew, correlation, funding, margin, structure). Adjust expectations for the session. **Keep the actual numbers in private storage** (the `actual-quotes/` folder is git-ignored), never in this repo.
+When a pricing-system or issuer number is available, compare it with the ballpark using `templates/quote-calibration.md`: record the gap and its likely driver (vol, skew, correlation, funding, margin, structure). Adjust expectations for the session. Two patterns to expect: (1) for **deep strike-only levels (about 50–65%)** issuer coupons sit well above the screen, because the put is priced off downside skew, not ATM vol, and the screen's +3 vol point allowance is too small there; (2) when **20-day realized vol runs far above implied** (a sell-off regime), issuers mark vol up and the gap widens. Size the allowance from your own private calibration rows. **Keep the actual numbers in private storage** (the `actual-quotes/` folder is git-ignored), never in this repo.
 
 ## 9. What a good picks answer looks like
 
