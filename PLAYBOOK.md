@@ -127,7 +127,10 @@ Prefer plain screening language: "worth RFQ", "screens rich", "the quote overrid
 
 `scripts/fcn_model.py` gives a worst-of FCN coupon range by Monte Carlo: monthly coupon and KO, flat vol per leg from listed ATM implied vol (Tradier/ORATS when configured, else Nasdaq straddles), realized correlation, a rate + funding assumption, and a low/high band for issuer margin and skew. It supports three downside conventions: KI at maturity (default), daily-close KI, and strike-only FCN with delivery at the strike. It ignores skew shape, dividends, borrow and issuer appetite. Use it to sanity-check issuer levels and to make ladder trade-offs concrete, never as a quote. How coupons are built and why issuers differ: `research/fcn-pricing-logic.md`.
 
+For strike-only quotes, prefer `scripts/fcn_quantlib.py` (QuantLib, each leg at its put IV at the strike, memory KO, RO). Calibrate its margin against real quotes privately (§8), then reuse the same engine with each day's screen data for predictions.
+
 ```bash
+python scripts/fcn_quantlib.py --tickers MRVL NVDA --coupons 12 16 20 --ro 97      # strike for each coupon
 python scripts/fcn_model.py --vols 0.55 0.45 --corr 0.4 --tenor 6                          # KI at maturity
 python scripts/fcn_model.py --vols 0.55 0.45 --corr 0.4 --ki-style none --ladder 80 85 90  # strike-only FCN
 python scripts/fcn_model.py --vols 0.55 0.45 --corr 0.4 --ki-style daily --strike 90       # daily KI

@@ -5,6 +5,7 @@
 - Daily screen records, per name, the 6M **put implied vol at 50 / 60 / 70% strikes** (Black-Scholes inversion of Nasdaq put mid prices) in `latest.json` (`put_iv_6m`). Strike-only FCNs sit at these strikes, so this is the vol an issuer actually prices, unlike the ATM straddle.
 - Daily screen records **Cboe VIX, VIX3M and SKEW** (public daily CSVs) in `latest.json` (`regime`) and the data notes, as the sell-off / calm regime signal.
 - Watchlist: MSFT, META, TSM, QCOM, CEG, UNH added as calibration names.
+- New `scripts/fcn_quantlib.py`: skew-aware strike-only FCN predictor on **QuantLib** (correlated multi-asset paths, memory KO, delivery at strike, RO). Each leg is priced at its put IV at the strike from `put_iv_6m`; solves coupon for a strike or strike for a coupon. The issuer margin and any ATM fallback multiplier are calibrated privately and passed as arguments. Needs `pip install QuantLib`.
 
 ## 2026-12-11: Lessons from a real strike-only quote sheet
 
