@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11 (b): Put-skew capture and market regime
+
+- Daily screen records, per name, the 6M **put implied vol at 50 / 60 / 70% strikes** (Black-Scholes inversion of Nasdaq put mid prices) in `latest.json` (`put_iv_6m`). Strike-only FCNs sit at these strikes, so this is the vol an issuer actually prices, unlike the ATM straddle.
+- Daily screen records **Cboe VIX, VIX3M and SKEW** (public daily CSVs) in `latest.json` (`regime`) and the data notes, as the sell-off / calm regime signal.
+- Watchlist: MSFT, META, TSM, QCOM, CEG, UNH added as calibration names.
+- New `scripts/fcn_quantlib.py`: skew-aware strike-only FCN predictor on **QuantLib** (correlated multi-asset paths, memory KO, delivery at strike, RO). Each leg is priced at its put IV at the strike from `put_iv_6m`; solves coupon for a strike or strike for a coupon. The issuer margin and any ATM fallback multiplier are calibrated privately and passed as arguments. Needs `pip install QuantLib`.
+
+## 2026-12-11: Lessons from a real strike-only quote sheet
+
+- `scripts/fcn_model.py`: new `--ro` (issue price) so the ballpark matches the issuer side of an RO < 100 quote; default rate 4.15% after the 2026-12-09 Fed hike to 4.00-4.25% (daily screen too).
+- PLAYBOOK §6: RO below 100 has two readings (client pays RO vs distributor keeps the discount); ladder sanity check. §8: deep strike-only levels and sell-off regimes (RV20 far above implied) price well above the screen.
+- `templates/quote-calibration.md`: RO reading and ladder sanity added to the checklist.
+- References: ORE (Open Source Risk Engine) as the skew-aware open-source second opinion; EDGAR search for Morgan Stanley Worst of Fixed Coupon RevCons, the closest US analogue to an FCN.
+- Actual quote levels and the calibration numbers are kept in private storage, not here.
+
 ## 2026-11-06: Valuation floor check
 
 - **Valuation cross-check in the daily screen.** New `fundamentals/valuation.csv` holds each name's forward multiple against its own 10-year range, the median analyst target and consensus revenue growth. The screen labels every leg (supported / target below price / rich vs own history / neutral), adds a "Valuation cross-check" section for the legs in today's picks and a `Valuation` column in the full screen, and flags names more than 50% off their high with no valuation support for a thesis check. Non-blocking: no name is removed. Missing file = old behaviour. Guide: `fundamentals/README.md`.
