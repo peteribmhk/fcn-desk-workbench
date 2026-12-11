@@ -357,11 +357,57 @@ def fetch_history(ticker: str, today: dt.date) -> tuple[list[tuple[dt.date, floa
     return [], "none"
 
 
+PUT_IV_MONEYNESS = (0.50, 0.60, 0.70)   # strike / spot levels where FCN strikes actually sit
+PUT_IV_RATE = 0.0415                      # matches fcn_model default; only shifts IV slightly
+
+
+def _norm_cdf(x: float) -> float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def bs_put(spot: float, strike: float, t: float, vol: float, rate: float = PUT_IV_RATE) -> float:
+    if vol <= 0 or t <= 0:
+        return max(strike * math.exp(-rate * t) - spot, 0.0)
+    d1 = (math.log(spot / strike) + (rate + 0.5 * vol * vol) * t) / (vol * math.sqrt(t))
+    d2 = d1 - vol * math.sqrt(t)
+    return strike * math.exp(-rate * t) * _norm_cdf(-d2) - spot * _norm_cdf(-d1)
+
+
+def put_implied_vol(price: float, spot: float, strike: float, t: float) -> float | None:
+    """Black-Scholes implied vol of a put by bisection (no dividends). None if not solvable."""
+    lo, hi = 0.01, 5.0
+    if not (bs_put(spot, strike, t, lo) < price < bs_put(spot, strike, t, hi)):
+        return None
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if bs_put(spot, strike, t, mid) < price:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def put_skew_read(puts: list[dict], spot: float, t: float) -> dict:
+    """Put IV at 50/60/70% of spot from one expiry's puts (nearest listed strike within 4 pts)."""
+    out = {}
+    for m in PUT_IV_MONEYNESS:
+        cands = [r for r in puts if abs(r["strike"] / spot - m) <= 0.04 and r["bid"] > 0 and r["ask"] > r["bid"]]
+        if not cands:
+            continue
+        row = min(cands, key=lambda r: abs(r["strike"] / spot - m))
+        iv = put_implied_vol((row["bid"] + row["ask"]) / 2, spot, row["strike"], t)
+        if iv:
+            out[f"{int(m * 100)}"] = {"iv": round(iv, 4), "strike": row["strike"],
+                                      "moneyness": round(row["strike"] / spot, 3)}
+    return out
+
+
 def fetch_options(ticker: str, spot: float, today: dt.date) -> dict:
     query = urllib.parse.urlencode({"assetclass": "stocks", "fromdate": "all", "limit": "10000"})
     payload = get_json(f"https://api.nasdaq.com/api/quote/{ticker}/option-chain?{query}", NASDAQ_HEADERS, timeout=30)
     raw_rows = ((((payload or {}).get("data") or {}).get("table") or {}).get("rows")) or []
     chain = []
+    puts_by_exp: dict = {}
     expiry = None
     for raw in raw_rows:
         if raw.get("expirygroup"):
@@ -373,6 +419,9 @@ def fetch_options(ticker: str, spot: float, today: dt.date) -> dict:
         strike = to_float(raw.get("strike"))
         if expiry is None or math.isnan(strike):
             continue
+        p_bid, p_ask = to_float(raw.get("p_Bid")), to_float(raw.get("p_Ask"))
+        if strike < spot and not math.isnan(p_bid) and not math.isnan(p_ask):
+            puts_by_exp.setdefault(expiry, []).append({"strike": strike, "bid": p_bid, "ask": p_ask})
         mids = []
         for side in ("c", "p"):
             bid, ask = to_float(raw.get(f"{side}_Bid")), to_float(raw.get(f"{side}_Ask"))
@@ -400,7 +449,8 @@ def fetch_options(ticker: str, spot: float, today: dt.date) -> dict:
         iv = atm["straddle"] / (0.7979 * spot * math.sqrt(t))
         result[label] = {"expiry": exp.isoformat(), "days": days, "strike": atm["strike"],
                          "straddle_pct": atm["straddle"] / spot * 100, "iv": iv,
-                         "gap": abs(days - target) > 45}
+                         "gap": abs(days - target) > 45,
+                         "put_iv": put_skew_read(puts_by_exp.get(exp, []), spot, t)}
         result["oi"] += atm["oi"]
     return result
 
@@ -517,6 +567,28 @@ def fetch_earnings(ticker: str, today: dt.date) -> str | None:
     return day.isoformat() if day >= today - dt.timedelta(days=3) else None
 
 
+CBOE_INDICES = ("VIX", "VIX3M", "SKEW")
+
+
+def fetch_cboe_regime() -> dict:
+    """Last close of VIX, VIX3M and SKEW from Cboe's public daily CSVs (fail-soft)."""
+    out = {}
+    for name in CBOE_INDICES:
+        try:
+            req = urllib.request.Request(
+                f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{name}_History.csv",
+                headers={"User-Agent": "fcn-desk-workbench"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                lines = [ln for ln in resp.read().decode("utf-8", "replace").splitlines() if ln.strip()]
+            header = [h.strip().upper() for h in lines[0].split(",")]
+            last = lines[-1].split(",")
+            col = header.index("CLOSE") if "CLOSE" in header else len(header) - 1
+            out[name] = {"date": last[0].strip(), "close": float(last[col])}
+        except Exception:
+            continue
+    return out
+
+
 def collect_market(watchlist: list[dict], today: dt.date) -> dict:
     market = {"names": {}, "sources": {}, "tradier": {"configured": False}}
     token = os.environ.get("TRADIER_TOKEN", "").strip()
@@ -548,6 +620,7 @@ def collect_market(watchlist: list[dict], today: dt.date) -> dict:
         market["names"][t] = entry
     if market["tradier"].get("configured"):
         market["tradier"]["calls"] = (client.calls if client else None)
+    market["regime"] = fetch_cboe_regime()
     return market
 
 
@@ -622,6 +695,7 @@ def analyse_name(row: dict, entry: dict, today: dt.date, manual: dict | None = N
     info["iv_nasdaq"] = _iv(nasdaq, "6M") or _iv(nasdaq, "3M")
     info["iv_api"] = _iv(api, "6M") or _iv(api, "3M")
     info["skew80"] = (api.get("6M") or {}).get("skew80")
+    info["put_iv"] = (nasdaq.get("6M") or {}).get("put_iv") or {}
     info["manual"] = manual
     # vol used for a 6M note: 6M listed, else 3M listed, else realized
     if iv6:
@@ -905,7 +979,9 @@ def generate(market: dict, now_utc: dt.datetime, prev: dict, manual: dict | None
         "",
     ]
 
-    record = {"generated_hkt": hk.isoformat(), "us_close": asof, "status": status, "baskets": []}
+    regime = market.get("regime") or {}
+    record = {"generated_hkt": hk.isoformat(), "us_close": asof, "status": status, "baskets": [],
+              "regime": regime}
     if status == "RED":
         lines += [
             "## Data problem: no picks today",
@@ -1041,6 +1117,12 @@ def generate(market: dict, now_utc: dt.datetime, prev: dict, manual: dict | None
         "## Data notes",
         "",
         f"- Names with usable data: {len(with_data)}/{len(watchlist)}; with listed-options read: {len(with_opts)}/{len(watchlist)}.",
+        f"- 6M put IV at 50/60/70% strikes (for strike-only FCN calibration, in latest.json): "
+        f"{sum(1 for x in analysed if x.get('put_iv'))}/{len(watchlist)} names.",
+        "- Market regime (Cboe): " + (", ".join(
+            f"{k} {v['close']:.2f} ({v['date']})" for k, v in regime.items())
+            + (f"; VIX/VIX3M {regime['VIX']['close'] / regime['VIX3M']['close']:.2f}"
+               if "VIX" in regime and "VIX3M" in regime else "") if regime else "not available") + ".",
         f"- Vol source used: Tradier/ORATS {n_api}, Nasdaq straddle {n_straddle}, realized-vol fallback {n_rv}"
         + (f", manual override {n_manual}" if n_manual else "") + ".",
         "- Tradier/ORATS: " + (
@@ -1063,6 +1145,7 @@ def generate(market: dict, now_utc: dt.datetime, prev: dict, manual: dict | None
             "iv_api": None if not x.get("iv_api") else round(x["iv_api"], 4),
             "iv_straddle": None if not x.get("iv_nasdaq") else round(x["iv_nasdaq"], 4),
             "skew80": None if x.get("skew80") is None else round(x["skew80"], 4),
+            "put_iv_6m": x.get("put_iv") or {},
             "rv20": None if math.isnan(x["rv20"]) else round(x["rv20"], 4),
             "oi": x.get("oi", 0), "earnings": x.get("earnings"), "entry": x["entry"], "flags": x["flags"],
             "valuation": None if not x.get("valuation") else {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 (b): Put-skew capture and market regime
+
+- Daily screen records, per name, the 6M **put implied vol at 50 / 60 / 70% strikes** (Black-Scholes inversion of Nasdaq put mid prices) in `latest.json` (`put_iv_6m`). Strike-only FCNs sit at these strikes, so this is the vol an issuer actually prices, unlike the ATM straddle.
+- Daily screen records **Cboe VIX, VIX3M and SKEW** (public daily CSVs) in `latest.json` (`regime`) and the data notes, as the sell-off / calm regime signal.
+- Watchlist: MSFT, META, TSM, QCOM, CEG, UNH added as calibration names.
+
 ## 2026-12-11: Lessons from a real strike-only quote sheet
 
 - `scripts/fcn_model.py`: new `--ro` (issue price) so the ballpark matches the issuer side of an RO < 100 quote; default rate 4.15% after the 2026-12-09 Fed hike to 4.00-4.25% (daily screen too).
