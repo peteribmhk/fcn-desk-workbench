@@ -87,6 +87,7 @@ Header: User-Agent: fcn-desk-workbench your-name your-email@example.com
 - The path is case-sensitive (`/LATEST/`). Results are JSON (`hits.hits[]._source` has the filer, form and file date). Stay under about 10 requests per second; going over leads to temporary IP blocks.
 - How to use the results: read the coupon, barrier, tenor and estimated value; **normalize the convention** (US notes usually have contingent quarterly coupons, a final barrier and 1–2 year tenors); compare with `fcn_model.py` run on the same terms. Note the gap as calibration evidence, not as a quote for your own structure.
 - The [web search UI](https://efts.sec.gov/LATEST/search-index) works too; filter on form 424B2.
+- **Closest US analogue to an Asian FCN:** Morgan Stanley's *Worst of Fixed Coupon Auto-Callable RevCons* (fixed coupon, worst-of single stocks, auto-call). Search `q="Worst of Fixed Coupon Auto-Callable RevCons"` on form 424B2. They still use a final barrier and longer tenors than an FCN, so normalize before comparing.
 
 ## Access from where
 

@@ -28,3 +28,8 @@ Pending: option-expiry verification + issuer eligibility before first RFQ.
 ## Standing exclusions
 
 Crypto-linked names (MSTR, COIN, miners, exchanges) excluded by default unless the user explicitly opts in.
+
+## 2026-12-11 — Calibration names (+6, pool 73 → 79)
+
+Added: MSFT, META, TSM, QCOM, CEG, UNH.
+Reason: they appear on real issuer FCN quote sheets. The screen now records their 6M put IV at 50/60/70% strikes so issuer levels can be calibrated against the same inputs every day. They join the normal screen too, but were added for data, not as recommendations.

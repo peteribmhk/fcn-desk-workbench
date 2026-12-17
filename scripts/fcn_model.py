@@ -14,7 +14,7 @@ Monte Carlo for a worst-of FCN with monthly coupon and KO observation:
 
 The fair coupon is solved in closed form from the simulated paths:
 
-    100% - issuer_margin = coupon/12 * E[sum of DF on paid months] + E[DF * redemption]
+    issue price (RO) - issuer_margin = coupon/12 * E[sum of DF on paid months] + E[DF * redemption]
 
 What it does NOT do
 -------------------
@@ -42,11 +42,12 @@ class FCNTerms:
     tenor_months: int = 6
     ko: float = 1.00
     ki_levels: list[float] = field(default_factory=lambda: [0.50, 0.55, 0.59, 0.65, 0.70])
-    rate: float = 0.039  # USD short rate (Fed funds 3.75-4.00% after the 2026-09-16 hike); edit when it changes
+    rate: float = 0.0415  # USD short rate (Fed funds 4.00-4.25% after the 2026-12-09 hike); edit when it changes
     funding_spread: float = 0.005  # issuer funding over the rate, passed to the investor via discounting
     ko_start_month: int = 1
     strike: float = 1.00  # delivery/loss strike; Asian FCNs often use 80-95%
     ki_style: str = "maturity"  # "maturity" (European), "daily" (daily close), or "none" (strike-only FCN)
+    issue_price: float = 1.00  # RO / issue price; 0.97 = the note is sold at 97% of notional
 
 
 def _cholesky(matrix: list[list[float]]) -> list[list[float]] | None:
@@ -171,9 +172,13 @@ def simulate_fcn(
     return out
 
 
-def fair_coupon(stats: dict[str, float], issuer_margin: float) -> float:
-    """Annualized coupon (decimal) that makes PV = 1 - issuer_margin."""
-    monthly = (1.0 - issuer_margin - stats["pv_redemption"]) / stats["annuity"]
+def fair_coupon(stats: dict[str, float], issuer_margin: float, issue_price: float = 1.0) -> float:
+    """Annualized coupon (decimal) that makes PV = issue_price - issuer_margin.
+
+    With RO below 100 the issuer receives less cash up front, so the same coupon needs a
+    richer option (higher strike/KI) or the same strike pays a lower coupon.
+    """
+    monthly = (issue_price - issuer_margin - stats["pv_redemption"]) / stats["annuity"]
     return max(0.0, monthly * 12.0)
 
 
@@ -199,8 +204,8 @@ def ballpark_range(
     result = {}
     for ki in terms.ki_levels:
         result[ki] = {
-            "low": fair_coupon(base[ki], margin_high),
-            "high": fair_coupon(bumped[ki], margin_low),
+            "low": fair_coupon(base[ki], margin_high, terms.issue_price),
+            "high": fair_coupon(bumped[ki], margin_low, terms.issue_price),
             "p_ko": base[ki]["p_ko"],
             "p_ki": base[ki]["p_ki"],
             "exp_life_m": base[ki]["exp_life_m"],
@@ -220,7 +225,8 @@ def _main() -> None:
                         help="maturity = European KI; daily = daily-close KI; none = strike-only FCN")
     parser.add_argument("--ladder", type=float, nargs="+", default=None,
                         help="KI levels (or strike levels for --ki-style none) in percent")
-    parser.add_argument("--rate", type=float, default=3.9, help="USD rate in percent")
+    parser.add_argument("--rate", type=float, default=4.15, help="USD rate in percent")
+    parser.add_argument("--ro", type=float, default=100, help="RO / issue price in percent (e.g. 97)")
     parser.add_argument("--paths", type=int, default=None)
     args = parser.parse_args()
     n = len(args.vols)
@@ -228,12 +234,16 @@ def _main() -> None:
     default_ladder = [80, 85, 90, 95] if args.ki_style == "none" else [50, 55, 59, 65, 70]
     ladder = [x / 100 for x in (args.ladder or default_ladder)]
     terms = FCNTerms(tenor_months=args.tenor, ko=args.ko / 100, rate=args.rate / 100, ki_levels=ladder,
-                     ko_start_month=args.ko_start, strike=args.strike / 100, ki_style=args.ki_style)
+                     ko_start_month=args.ko_start, strike=args.strike / 100, ki_style=args.ki_style,
+                     issue_price=args.ro / 100)
     paths = args.paths or (6000 if args.ki_style == "daily" else 20000)
     result = ballpark_range(args.vols, corr, terms, paths)
     label = "Strike" if args.ki_style == "none" else "KI"
     print("Indicative only. Not a firm quote.")
-    print(f"KI style: {args.ki_style}; strike {args.strike:.0f}% ; KO {args.ko:.1f}% monthly from month {args.ko_start}")
+    print(f"KI style: {args.ki_style}; strike {args.strike:.0f}% ; KO {args.ko:.1f}% monthly from month {args.ko_start}; RO {args.ro:.1f}")
+    if args.ro < 100:
+        acc = (100 - args.ro) / args.ro
+        print(f"RO accretion if the client pays RO: +{acc * 12 / args.tenor * 100:.1f}% p.a. held to maturity (more if KO early)")
     print(f"{label:>6} {'coupon p.a. ballpark':>22} {'P(KO)':>7} {'P(loss)':>8} {'exp life':>9}")
     for level, row in result.items():
         print(

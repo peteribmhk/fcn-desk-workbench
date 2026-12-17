@@ -16,6 +16,8 @@ Open-source code, learning material and regulation relevant to FCN / worst-of au
 ## Libraries
 
 - **QuantLib / QuantLib-Python**: term structures, vol surfaces, Heston and Monte Carlo engines.
+- **Open Source Risk Engine (ORE)** ([OpenSourceRisk/Engine](https://github.com/OpenSourceRisk/Engine)): production-grade extension of QuantLib, stewarded by LSEG Post Trade Solutions. Its *scripted trade* framework prices exotic payoffs (an FCN or autocallable can be written as a script) by Monte Carlo or finite differences, and recent releases add Heston for scripted trades. Best open-source choice when a skew-aware second opinion on an issuer level is needed; heavier to set up than `fcn_model.py`.
+- *exotx* (QuantLib wrapper) prices single-asset autocallables under Black-Scholes only and was last released in 2023: fine for learning, not for worst-of calibration.
 - **py_vollib / py_vollib_vectorized**: fast implied vol and greeks (LetsBeRational).
 - **pysabr, SSVI implementations**: smile and surface fitting.
 - **arch**: GARCH-family realized-vol forecasting.

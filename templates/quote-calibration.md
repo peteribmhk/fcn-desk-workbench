@@ -39,6 +39,8 @@ Do not compare coupon levels until these fields are aligned or explicitly explai
 - coupon frequency and memory/non-memory feature,
 - issuer and bid/offer basis,
 - settlement convention,
+- RO reading: does the client pay RO, or does the distributor keep the discount? Run `fcn_model.py --ro` to match the issuer side,
+- ladder sanity: coupon rises with strike/KI on every rung (flag any rung that breaks this),
 - dividends, borrow, funding, skew, and correlation assumptions where known.
 
 ## Rule
